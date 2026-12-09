@@ -1408,3 +1408,15 @@ html, body { overflow-x: clip; }
 .case-detail-content pre { max-width: 100%; }
 .case-detail-content pre { overflow-x: auto; }
 .case-detail-content img, .case-detail-content video { max-width: 100%; height: auto; }
+
+/* Tiny screens (folded phones like Galaxy Z Fold, narrow windows):
+   not enough room for logo + theme + Hire me + menu, so the header Hire me
+   steps aside. It is still the big button inside the ☰ menu. */
+@media (max-width: 300px) {
+  .hire-btn.navcta,
+  :root:not([data-theme="light"]) .hire-btn.navcta,
+  :root[data-theme="light"] .hire-btn.navcta { display: none; }
+  .container { padding: 0 12px; }
+}
+/* Never let the header buttons slide over the logo */
+.logo { flex-shrink: 0; }
