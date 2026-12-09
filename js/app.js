@@ -750,8 +750,21 @@ function toast(text) {
 function onScroll() {
   const max = document.documentElement.scrollHeight - innerHeight;
   document.getElementById('scroll-progress').style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
-  document.getElementById('site-header').classList.toggle('is-scrolled', scrollY > 8);
+  const header = document.getElementById('site-header');
+  header.classList.toggle('is-scrolled', scrollY > 8);
+
+  // Hide the navbar when scrolling down, bring it back when scrolling up.
+  // Same on phones, tablets and desktop. Never hides near the top of the
+  // page, while the mobile menu is open, or while a menu has focus/hover.
+  const y = Math.max(scrollY, 0);
+  const delta = y - lastScrollY;
+  const busy = document.body.classList.contains('menu-open') || header.matches(':hover') || !!header.querySelector(':focus-visible');
+  if (y < 80 || busy) header.classList.remove('is-hidden');
+  else if (delta > 6) header.classList.add('is-hidden');
+  else if (delta < -6) header.classList.remove('is-hidden');
+  if (Math.abs(delta) > 6 || y < 80) lastScrollY = y;
 }
+let lastScrollY = 0;
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
 
