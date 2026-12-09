@@ -1408,13 +1408,3 @@ html, body { overflow-x: clip; }
 .case-detail-content pre { max-width: 100%; }
 .case-detail-content pre { overflow-x: auto; }
 .case-detail-content img, .case-detail-content video { max-width: 100%; height: auto; }
-
-/* =====================================================================
-   NAVBAR hide on scroll down / show on scroll up (all devices)
-   ===================================================================== */
-.site-header {
-  transition: transform 0.3s cubic-bezier(0.2, 0.75, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-  will-change: transform;
-}
-.site-header.is-hidden { transform: translateY(-100%); box-shadow: none; }
-@media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
