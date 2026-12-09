@@ -87,6 +87,72 @@ function placeholderContent(topic) {
 }
 
 const CASE_STUDIES = [
+  // ---- Real projects ----
+  {
+    id: 'langgraph-agentic-chatbot-news',
+    icon: '🤖',
+    cover: 'images/langgraph-ai/chat-dark.png',
+    title: 'LangGraph AI: Agentic Chatbot & AI News Summarizer',
+    description: 'A private, ChatGPT-style AI workspace built with LangGraph: chat with OpenAI models, web search you approve, chat with your own documents, and daily AI news digests you review before saving.',
+    tags: ['ai-agents'],
+    tools: ['LangGraph', 'LangChain', 'OpenAI', 'Tavily', 'FastAPI', 'React', 'TypeScript', 'SQLite', 'FAISS'],
+    content: [
+      { type: 'stats', items: [
+        { value: '4', label: 'LangGraph workflows' },
+        { value: '2', label: 'Human-approval steps' },
+        { value: '100%', label: 'Data kept on your computer' },
+      ] },
+      { type: 'heading', text: 'The problem' },
+      { type: 'p', text: 'Cloud chat tools are convenient, but every chat and every uploaded file leaves your computer, and the AI decides on its own when to search the web. I wanted an AI workspace that runs **locally**, keeps chats and documents private, and lets a person stay in control of what the agent does.' },
+      { type: 'p', text: 'I also wanted one place to keep up with AI news: a short, sourced summary per day, week or month, saved as files I can look back on.' },
+      { type: 'img', file: 'images/langgraph-ai/login-light.png', caption: 'Sign-in page: local accounts, nothing is sent to a cloud service' },
+      { type: 'heading', text: 'The solution' },
+      { type: 'p', text: 'A web app with a React front end and a FastAPI back end, where every feature is a **LangGraph** workflow. Replies stream in word by word, and every chat is saved in SQLite so it survives restarts.' },
+      { type: 'list', items: [
+        '**Chat:** multi-turn conversations with OpenAI models, per-chat custom instructions, auto titles, Markdown with highlighted code, voice dictation and Markdown export.',
+        '**Web Search with approval:** the model decides when to search, but the graph pauses with `interrupt()` and shows the query. You click Approve or Deny; results appear as source cards.',
+        '**Chat with Docs (RAG):** attach PDF, TXT or Markdown files. Hybrid search (FAISS meaning search + BM25 keyword search, merged with reciprocal rank fusion) finds the right passages, and answers cite them, e.g. `[report.pdf p.3]`.',
+        '**AI News with review:** fetch daily, weekly or monthly AI news on any topic. The summary streams in as story cards with a "Read more" link and preview picture; you review it before it is saved by date.',
+        '**Local accounts:** passwords hashed with scrypt, HttpOnly session cookie, *Remember me* for 30 days, and a one-minute lock after 5 wrong passwords. Each account sees only its own chats.',
+      ] },
+      { type: 'img', file: 'images/langgraph-ai/chat-dark.png', caption: 'Chat start page in dark mode' },
+      { type: 'img', file: 'images/langgraph-ai/chat-light.webp', caption: 'The same page in light mode' },
+      { type: 'img', file: 'images/langgraph-ai/ai-news-dark.webp', caption: 'AI News: a daily summary saved by date, one card per story' },
+      { type: 'heading', text: 'How the agent workflows run' },
+      { type: 'subheading', text: 'Web Search (human approval)' },
+      { type: 'olist', items: [
+        'The chatbot node reads the message and decides whether it needs a web search.',
+        'If it asks for a search, the graph pauses at `approve_search` and shows you the query.',
+        'Approved: Tavily runs the search and the chatbot answers with sources. Denied: the chatbot answers without searching.',
+      ] },
+      { type: 'subheading', text: 'AI News (human review)' },
+      { type: 'olist', items: [
+        '`fetch_news` collects recent articles on your topic with Tavily.',
+        '`summarize_news` writes a 3–5 sentence summary for each story.',
+        '`review_summary` pauses so you can edit, save or discard it.',
+        '`save_result` writes the summary to `AINews/{daily|weekly|monthly}/YYYY-MM-DD.md`.',
+      ] },
+      { type: 'callout', icon: '🔒', tone: 'blue', text: 'API keys are read from `.env` on the server and are **never sent to the browser**. The server only listens on `127.0.0.1`, so other computers cannot reach your chats.' },
+      { type: 'heading', text: 'Tech stack' },
+      { type: 'table', headers: ['Layer', 'Technology'], rows: [
+        ['Frontend', 'React 19, TypeScript, Vite, Tailwind CSS v4, Radix UI, TanStack Query'],
+        ['Backend', 'FastAPI, Server-Sent Events streaming, SQLite, scrypt password hashing'],
+        ['AI', 'LangGraph (graphs, tool loops, `interrupt()`), LangChain, OpenAI chat + embeddings, Tavily'],
+        ['RAG', 'pypdf, LangChain text splitters, FAISS + BM25 hybrid search'],
+        ['Quality', 'pytest with a fake chat model, Vitest, ruff, oxlint, GitHub Actions CI'],
+      ] },
+      { type: 'heading', text: 'Extra touches' },
+      { type: 'list', items: [
+        'Long chats stay fast and cheap: only the most recent ~12k tokens go to the model, while the full history stays saved.',
+        'Token usage and an estimated cost per chat in the top bar.',
+        'A reply keeps going in the background if you switch chats; Stop keeps the text written so far.',
+        'One-command backups (`.\\run.ps1 -Backup`) and password reset (`.\\run.ps1 -ResetPassword`).',
+        'The whole test suite runs offline with fake models, covering routing, approvals, RAG citations, sign-in, streaming and more.',
+      ] },
+      { type: 'callout', icon: '✅', tone: 'green', text: 'Result: a private AI workspace where the agent can search, read documents and summarise news, while a person approves every web search and every saved news summary.' },
+    ],
+  },
+
   // ---- A full example showing every block type. Copy it as a template. ----
   {
     id: 'example-case-study-template',
