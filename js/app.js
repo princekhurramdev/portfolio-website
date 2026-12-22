@@ -384,12 +384,18 @@ function trustLine() {
 }
 
 // The big page opening used on Services, Work, About, Blog and Contact (breadcrumb, eyebrow, title, text, buttons).
-function pageHero({ crumb, eyebrow, title, text, buttons = 'default', extra = '' }) {
+function pageHero({ crumb, eyebrow, title, text, buttons = 'default', extra = '', photo = null }) {
   const btns = buttons === 'default'
     ? `<div class="hero-actions"><a class="btn btn--primary" href="${esc(SITE.hireUrl)}"${linkAttrs(SITE.hireUrl)}>Hire me ${ICONS.arrow}</a><a class="btn btn--ghost" href="${esc(mailto('New project'))}">Email me</a></div>`
     : buttons;
+  const portrait = photo ? `
+      <figure class="portrait">
+        <div class="portrait-frame"><img src="${esc(photo.src)}" srcset="${esc(photo.src)} 600w, ${esc(photo.large)} 1100w" sizes="(max-width: 900px) 340px, 400px" width="600" height="600" alt="${esc(photo.alt)}" fetchpriority="high" /></div>
+        <figcaption class="portrait-badge"><span class="pulse-dot"></span>${esc(SITE.availability)}</figcaption>
+      </figure>` : '';
   return `
-    <section class="page-hero">
+    <section class="page-hero${photo ? ' page-hero--photo' : ''}">
+      ${photo ? '<div class="page-hero-copy">' : ''}
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span>/</span><span aria-current="page">${esc(crumb)}</span></nav>
       <p class="eyebrow">${esc(eyebrow)}</p>
       <h1>${esc(title)}</h1>
@@ -397,6 +403,7 @@ function pageHero({ crumb, eyebrow, title, text, buttons = 'default', extra = ''
       ${btns}
       ${extra}
       ${trustLine()}
+      ${photo ? '</div>' : ''}${portrait}
     </section>`;
 }
 
@@ -476,12 +483,14 @@ function renderAbout() {
   const a = SITE.about;
   const featured = CASE_STUDIES.slice(1, 4);
   setPage(`
-    ${pageHero({ crumb: 'About', eyebrow: 'About', title: a.headline, text: a.summary })}
+    ${pageHero({ crumb: 'About', eyebrow: 'About', title: a.headline, text: a.summary, photo: a.photo })}
     <section class="page-section prose">
       <h2>Who I am</h2><p>${inline(a.whoIAm)}</p>
+      <h2>What I build</h2>${listHtml(a.services, false)}
+      <h2>How I work</h2>${listHtml(a.process, true)}
       <h2>Experience</h2><p>${inline(a.experience)}</p>
       <h2>Stack</h2><ul class="chip-list">${a.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-      <h2>Location and education</h2><p>I live and work in ${esc(SITE.location)} and work remotely with ${esc(SITE.workRegions)}. ${inline(a.education)}</p>
+      <h2>Location</h2><p>I live and work in ${esc(SITE.location)} and work remotely with ${esc(SITE.workRegions)}.</p>
       <h2>Find me online</h2>
       <ul class="link-list">${SITE.socials.map((s) => `<li><a href="${esc(s.href)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}<li>Email: <a href="${esc(mailto())}">${esc(SITE.email)}</a></li></ul>
     </section>
@@ -533,14 +542,14 @@ function renderContact() {
     <div class="hero-actions">
       <a class="btn btn--primary" href="${esc(mailto('New project'))}">Email me: ${esc(SITE.email)}</a>
       <button type="button" class="btn btn--icon" data-copy="${esc(SITE.email)}" aria-label="Copy email address">${ICONS.copy}</button>
-      <a class="btn btn--ghost" href="${esc(SITE.hireUrl)}"${linkAttrs(SITE.hireUrl)}>Hire me on Upwork</a>
+      <a class="btn btn--ghost" href="${esc(SITE.whatsappLink)}" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>
     </div>`;
   setPage(`
-    ${pageHero({ crumb: 'Contact', eyebrow: 'Contact', title: `Hire ${SITE.owner} for Your Automation or AI Agent`, text: `The fastest way to start is an email describing what you want to automate, or an offer on Upwork. I reply ${SITE.replyTime} with next steps and an honest estimate.`, buttons: emailBtn })}
+    ${pageHero({ crumb: 'Contact', eyebrow: 'Contact', title: `Hire ${SITE.owner} for Your Automation or AI Agent`, text: `The fastest way to start is an email or WhatsApp message describing what you want to automate. I reply ${SITE.replyTime} with next steps and an honest estimate.`, buttons: emailBtn })}
 
     <div class="contact-cards">
       <a class="contact-card" href="${esc(mailto('New project'))}"><span class="contact-card-label">${ICONS.mail} Email</span><strong>${esc(SITE.email)}</strong><span class="contact-card-go">${ICONS.arrow}</span></a>
-      <a class="contact-card" href="${esc(SITE.bookingUrl)}" target="_blank" rel="noopener noreferrer"><span class="contact-card-label">${ICONS.calendar} Free call</span><strong>Book a free 30-minute call</strong><small>30 minutes, no cost, no obligation. We’ll talk about your project and whether I’m the right fit.</small><span class="contact-card-go">${ICONS.out}</span></a>
+      <a class="contact-card" href="${esc(SITE.bookingUrl)}" target="_blank" rel="noopener noreferrer"><span class="contact-card-label">${ICONS.calendar} Free call</span><strong>Ask for a free 30-minute call</strong><small>30 minutes, no cost, no obligation. We’ll talk about your project and whether I’m the right fit.</small><span class="contact-card-go">${ICONS.out}</span></a>
       <a class="contact-card" href="${esc(SITE.whatsappLink)}" target="_blank" rel="noopener noreferrer"><span class="contact-card-label">${ICONS.whatsapp} WhatsApp</span><strong>${esc(SITE.whatsapp)}</strong><span class="contact-card-go">${ICONS.out}</span></a>
     </div>
 
@@ -570,7 +579,7 @@ function renderContact() {
         <h2>What to include in your message</h2>
         <p>A few lines are enough to start. Tell me what process you want to automate, which tools you use today, the timeline you are working to, and a budget range if you have one. With those four things I can reply with real questions and a first estimate instead of a generic pitch.</p>
         <h2>Book a discovery call</h2>
-        <p>If a call is easier, <a href="${esc(SITE.bookingUrl)}" target="_blank" rel="noopener noreferrer">pick a time on my booking page</a> or <a href="${esc(SITE.whatsappLink)}" target="_blank" rel="noopener noreferrer">message me on WhatsApp</a>. After the call you get a written scope and estimate.</p>
+        <p>If a call is easier, <a href="${esc(SITE.bookingUrl)}" target="_blank" rel="noopener noreferrer">message me to arrange a time</a> or <a href="${esc(SITE.whatsappLink)}" target="_blank" rel="noopener noreferrer">message me on WhatsApp</a>. After the call you get a written scope and estimate.</p>
       </div>
       <div>
         <h2>What happens next</h2>

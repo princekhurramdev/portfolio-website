@@ -1420,3 +1420,24 @@ html, body { overflow-x: clip; }
 }
 /* Never let the header buttons slide over the logo */
 .logo { flex-shrink: 0; }
+
+/* ===== About portrait ===== */
+.page-hero--photo { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.page-hero-copy { min-width: 0; }
+.page-hero--photo h1 { font-size: clamp(32px, 4.4vw, 48px); }
+.portrait { position: relative; margin: 0; width: 100%; max-width: 400px; justify-self: end; isolation: isolate; }
+/* Offset accent block and dot pattern behind the photo */
+.portrait::before { content: ''; position: absolute; inset: 22px -18px -18px 22px; border-radius: 28px; background: var(--accent); z-index: -1; }
+.portrait::after { content: ''; position: absolute; top: -26px; left: -26px; width: 130px; height: 130px; background-image: radial-gradient(var(--accent) 1.8px, transparent 2px); background-size: 16px 16px; opacity: 0.55; z-index: -2; }
+.portrait-frame { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 28px; border: 6px solid var(--card-frame, #fff); background: #77797d; box-shadow: 0 30px 60px -30px rgba(20, 8, 39, 0.55); }
+.portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.portrait:hover img { transform: scale(1.03); }
+.portrait-badge { position: absolute; left: -22px; bottom: 28px; display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 999px; background: #fff; color: #140827; font-size: 13.5px; font-weight: 600; white-space: nowrap; box-shadow: 0 14px 30px -12px rgba(20, 8, 39, 0.45); }
+:root:not([data-theme="light"]) .portrait-frame { --card-frame: #1b1722; box-shadow: 0 30px 70px -30px rgba(168, 85, 247, 0.65); }
+:root:not([data-theme="light"]) .portrait-badge { background: #1b1722; color: #f4f1f8; border: 1px solid var(--border); }
+@media (max-width: 900px) {
+  .page-hero--photo { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .portrait { order: -1; justify-self: center; max-width: min(340px, calc(100% - 44px)); margin-top: 16px; }
+  .portrait-badge { left: -12px; bottom: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .portrait-frame img { transition: none; } .portrait:hover img { transform: none; } }
